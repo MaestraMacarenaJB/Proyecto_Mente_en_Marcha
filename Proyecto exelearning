@@ -1,0 +1,1023 @@
+<!--
+    ODE Content DTD
+    Document Type Definition for eXeLearning ODE XML format (content.xml)
+    Version: 2.0
+    Namespace: http://www.intef.es/xsd/ode
+    Copyright (C) 2025 eXeLearning - License: AGPL-3.0
+-->
+
+<!ELEMENT ode (userPreferences?, odeResources?, odeProperties?, odeNavStructures)>
+<!ATTLIST ode
+    xmlns CDATA #FIXED "http://www.intef.es/xsd/ode"
+    version CDATA #IMPLIED>
+
+<!-- User Preferences -->
+<!ELEMENT userPreferences (userPreference*)>
+<!ELEMENT userPreference (key, value)>
+
+<!-- ODE Resources -->
+<!ELEMENT odeResources (odeResource*)>
+<!ELEMENT odeResource (key, value)>
+
+<!-- ODE Properties -->
+<!ELEMENT odeProperties (odeProperty*)>
+<!ELEMENT odeProperty (key, value)>
+
+<!-- Shared Key-Value Elements -->
+<!ELEMENT key (#PCDATA)>
+<!ELEMENT value (#PCDATA)>
+
+<!-- Navigation Structures (Pages) -->
+<!ELEMENT odeNavStructures (odeNavStructure*)>
+<!ELEMENT odeNavStructure (odePageId, odeParentPageId, pageName, odeNavStructureOrder, odeNavStructureProperties?, odePagStructures?)>
+
+<!ELEMENT odePageId (#PCDATA)>
+<!ELEMENT odeParentPageId (#PCDATA)>
+<!ELEMENT pageName (#PCDATA)>
+<!ELEMENT odeNavStructureOrder (#PCDATA)>
+
+<!ELEMENT odeNavStructureProperties (odeNavStructureProperty*)>
+<!ELEMENT odeNavStructureProperty (key, value)>
+
+<!-- Block Structures -->
+<!ELEMENT odePagStructures (odePagStructure*)>
+<!ELEMENT odePagStructure (odePageId, odeBlockId, blockName, iconName?, odePagStructureOrder, odePagStructureProperties?, odeComponents?)>
+
+<!ELEMENT odeBlockId (#PCDATA)>
+<!ELEMENT blockName (#PCDATA)>
+<!ELEMENT iconName (#PCDATA)>
+<!ELEMENT odePagStructureOrder (#PCDATA)>
+
+<!ELEMENT odePagStructureProperties (odePagStructureProperty*)>
+<!ELEMENT odePagStructureProperty (key, value)>
+
+<!-- Components (iDevices) -->
+<!ELEMENT odeComponents (odeComponent*)>
+<!ELEMENT odeComponent (odePageId, odeBlockId, odeIdeviceId, odeIdeviceTypeName, htmlView?, jsonProperties?, odeComponentsOrder, odeComponentsProperties?)>
+
+<!ELEMENT odeIdeviceId (#PCDATA)>
+<!ELEMENT odeIdeviceTypeName (#PCDATA)>
+<!ELEMENT htmlView (#PCDATA)>
+<!ELEMENT jsonProperties (#PCDATA)>
+<!ELEMENT odeComponentsOrder (#PCDATA)>
+
+<!ELEMENT odeComponentsProperties (odeComponentsProperty*)>
+<!ELEMENT odeComponentsProperty (key, value)>
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ode SYSTEM "content.dtd">
+<ode xmlns="http://www.intef.es/xsd/ode" version="2.0">
+<userPreferences>
+  <userPreference>
+    <key>theme</key>
+    <value>base</value>
+  </userPreference>
+</userPreferences>
+<odeResources>
+  <odeResource>
+    <key>odeId</key>
+    <value>202605251757251SEZMA</value>
+  </odeResource>
+  <odeResource>
+    <key>odeVersionId</key>
+    <value>202605251757252U1KV6</value>
+  </odeResource>
+  <odeResource>
+    <key>exe_version</key>
+    <value>4.0.0</value>
+  </odeResource>
+</odeResources>
+<odeProperties>
+  <odeProperty>
+    <key>pp_title</key>
+    <value>MENTE EN MARCHA</value>
+  </odeProperty>
+  <odeProperty>
+    <key>pp_subtitle</key>
+    <value>Pequeños genios</value>
+  </odeProperty>
+  <odeProperty>
+    <key>pp_author</key>
+    <value>MACARENA JIMÉNEZ BARRANCO</value>
+  </odeProperty>
+  <odeProperty>
+    <key>pp_description</key>
+    <value>Proyecto realizado por Macarena Jiménez para su alumnado de 2º de primaria y trabajar contenidos relacionados con el área de Matemáticas, Lengua y Conocimiento del Medio.</value>
+  </odeProperty>
+  <odeProperty>
+    <key>pp_lang</key>
+    <value>es</value>
+  </odeProperty>
+  <odeProperty>
+    <key>pp_license</key>
+    <value>creative commons: attribution - share alike 4.0</value>
+  </odeProperty>
+  <odeProperty>
+    <key>pp_licenseUrl</key>
+    <value>https://creativecommons.org/licenses/by-sa/4.0/</value>
+  </odeProperty>
+  <odeProperty>
+    <key>pp_theme</key>
+    <value>base</value>
+  </odeProperty>
+  <odeProperty>
+    <key>pp_exelearning_version</key>
+    <value>v4.0.0</value>
+  </odeProperty>
+  <odeProperty>
+    <key>pp_modified</key>
+    <value>1779724547765</value>
+  </odeProperty>
+  <odeProperty>
+    <key>pp_addExeLink</key>
+    <value>true</value>
+  </odeProperty>
+  <odeProperty>
+    <key>pp_addPagination</key>
+    <value>false</value>
+  </odeProperty>
+  <odeProperty>
+    <key>pp_addSearchBox</key>
+    <value>false</value>
+  </odeProperty>
+  <odeProperty>
+    <key>pp_addAccessibilityToolbar</key>
+    <value>false</value>
+  </odeProperty>
+  <odeProperty>
+    <key>pp_addMathJax</key>
+    <value>false</value>
+  </odeProperty>
+  <odeProperty>
+    <key>exportSource</key>
+    <value>true</value>
+  </odeProperty>
+  <odeProperty>
+    <key>pp_globalFont</key>
+    <value>default</value>
+  </odeProperty>
+  <odeProperty>
+    <key>pp_extraHeadContent</key>
+    <value>CSS personalizado</value>
+  </odeProperty>
+  <odeProperty>
+    <key>footer</key>
+    <value>JavaScript personalizado</value>
+  </odeProperty>
+</odeProperties>
+<odeNavStructures>
+<odeNavStructure>
+  <odePageId>27883eca-c3a9-45b2-a5cd-2a87bde41649</odePageId>
+  <odeParentPageId></odeParentPageId>
+  <pageName>Introducción</pageName>
+  <odeNavStructureOrder>0</odeNavStructureOrder>
+  <odeNavStructureProperties>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>Introducción</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titleNode</key>
+      <value>Introducción</value>
+    </odeNavStructureProperty>
+  </odeNavStructureProperties>
+  <odePagStructures>
+    <odePagStructure>
+      <odePageId>27883eca-c3a9-45b2-a5cd-2a87bde41649</odePageId>
+      <odeBlockId>block-1779721223103-wn2wgcpm3</odeBlockId>
+      <blockName>RESTAURANTE MATEMÁTICO</blockName>
+      <iconName>play</iconName>
+      <odePagStructureOrder>0</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>27883eca-c3a9-45b2-a5cd-2a87bde41649</odePageId>
+          <odeBlockId>block-1779721223103-wn2wgcpm3</odeBlockId>
+          <odeIdeviceId>idevice-1779721223097-vr583hsct</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <div class="exe-text-activity"><dl><div class="inline"><dt><span title="Duración">Duración</span></dt><dd>01:00</dd></div><div class="inline"><dt><span title="Agrupamiento">Agrupamiento</span></dt><dd>22</dd></div></dl><p>En nuestro proyecto “Restaurante matemático en 2º de Primaria” se trabaja como materia principal, el área de Matemáticas seguida de Lengua Castellana y Literatura.</p>
+<p>Se realizan diferentes tareas para la creación del restaurante, como:</p>
+<p>-       El nombre.</p>
+<p>-       El logo.</p>
+<p>-       El menú.</p>
+<p>-       Los precios (que se han calculado en función de los costes de elaboración).</p>
+<p>Con todo ello, se consigue el producto final para poder jugar en el restaurante, y así, poder trabajar todos los contenidos previstos.</p>
+<p>Gracias a este tipo de actividades, donde se trabajan diferentes competencias, se consigue aprender de forma práctica para convertirse en personas resolutivas y competentes para la vida real. La implicación y motivación que se consigue crear en los alumnos/as mientras aprenden jugando, es impresionante.</p>
+<p>¡Aprender de forma divertida es posible!</p>
+<p><a href="exe-node:27883eca-c3a9-45b2-a5cd-2a87bde41649" title="Restaurante Matemático" rel="author">Aprender por proyectos</a></p></div>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"idevice-1779721223097-vr583hsct","textInfoDurationInput":"01:00","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"22","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<div class=\"exe-text-activity\"><dl><div class=\"inline\"><dt><span title=\"Duración\">Duración</span></dt><dd>01:00</dd></div><div class=\"inline\"><dt><span title=\"Agrupamiento\">Agrupamiento</span></dt><dd>22</dd></div></dl><p>En nuestro proyecto “Restaurante matemático en 2º de Primaria” se trabaja como materia principal, el área de Matemáticas seguida de Lengua Castellana y Literatura.</p>\n<p>Se realizan diferentes tareas para la creación del restaurante, como:</p>\n<p>-       El nombre.</p>\n<p>-       El logo.</p>\n<p>-       El menú.</p>\n<p>-       Los precios (que se han calculado en función de los costes de elaboración).</p>\n<p>Con todo ello, se consigue el producto final para poder jugar en el restaurante, y así, poder trabajar todos los contenidos previstos.</p>\n<p>Gracias a este tipo de actividades, donde se trabajan diferentes competencias, se consigue aprender de forma práctica para convertirse en personas resolutivas y competentes para la vida real. La implicación y motivación que se consigue crear en los alumnos/as mientras aprenden jugando, es impresionante.</p>\n<p>¡Aprender de forma divertida es posible!</p>\n<p><a href=\"exe-node:27883eca-c3a9-45b2-a5cd-2a87bde41649\" title=\"Restaurante Matemático\" rel=\"author\">Aprender por proyectos</a></p></div>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>0</odeComponentsOrder>
+          <odeComponentsProperties>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+  </odePagStructures>
+</odeNavStructure>
+<odeNavStructure>
+  <odePageId>page-1779722627976-668p1kh5q</odePageId>
+  <odeParentPageId></odeParentPageId>
+  <pageName>Información sobre el proyecto</pageName>
+  <odeNavStructureOrder>1</odeNavStructureOrder>
+  <odeNavStructureProperties>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>Información sobre el proyecto</value>
+    </odeNavStructureProperty>
+    <odeNavStructureProperty>
+      <key>titleNode</key>
+      <value>Información sobre el proyecto</value>
+    </odeNavStructureProperty>
+  </odeNavStructureProperties>
+  <odePagStructures>
+    <odePagStructure>
+      <odePageId>page-1779722627976-668p1kh5q</odePageId>
+      <odeBlockId>block-1779722651154-t7si7spi4</odeBlockId>
+      <blockName>MENTE EN MARCHA</blockName>
+      <iconName></iconName>
+      <odePagStructureOrder>1</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-1779722627976-668p1kh5q</odePageId>
+          <odeBlockId>block-1779722651154-t7si7spi4</odeBlockId>
+          <odeIdeviceId>idevice-1779722651151-ypeqsfstb</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <div class="exe-text-activity"><dl><div class="inline"><dt><span title="4 Semanas">4 Semanas</span></dt><dd></dd></div><div class="inline"><dt><span title="Gran grupo e individual">Gran grupo e individual</span></dt><dd>22</dd></div></dl><p>El proyecto gira en torno al espacio, abordando elementos como el Sistema Solar, los planetas, la Luna y el Sol. Se plantea como un contexto motivado para que el alumnado aprenda a través de la experimentación y la manipulación mediante estaciones de aprendizaje.</p>
+<p><br />Va dirigido a un 2º curso de Educación Primaria, donde se tiene en cuenta su necesidad de aprendizaje activo, visual y manipulativo, así como un nivel inicial de autonomía guiada.</p>
+<p><br />La temporalización del mismo será aproximadamente de 4 semanas. En la semana 1-2 se introducirá y trabajará los contenidos en gran grupo y de forma individual (explicación, vídeos, lecturas, actividades guiadas) y en la semana 3-4 se pondrá en marcha el trabajo por estaciones de aprendizaje para afianzar e interiorizar los contenidos.</p>
+<p><br />El área principal sería Lengua Castellana y Literatura (lectura, comprensión, expresión escrita) acompañada de Conocimiento del Medio (contenido del espacio). El idioma en el que trabajamos es español.</p>
+<p><br />En cuanto a la descripción general del aprendizaje, el objetivo principal es que el alumnado consolide los contenidos del espacio mediante el aprendizaje activo, a través de estaciones de aprendizaje, favoreciendo la manipulación, la experimentación y el trabajo cooperativo.</p>
+<p><br />Por lo tanto, se pretende que el alumnado:</p>
+<p><br />Identifique los principales elementos del Sistema Solar.<br />Comprenda las características básicas de los Planetas, el Sol y la Luna.<br />Desarrolle habilidades de observación, clasificación y relación.<br />Mejore su competencia lingüística.<br />Trabaje de forma autónoma y en equipo.<br />Refuerce aprendizajes mediante la práctica y la experiencia directa.</p>
+<p>Por último, indicar que el proyecto se justifica a partir de la elección de una temática motivadora como es el espacio, que conecta con los intereses de nuestro alumnado de 2º de Primaria y facilita un aprendizaje significativo. Se adapta a su momento evolutivo, caracterizado por el desarrollo de la lectoescritura, mediante actividades dinámicas, manipulativas y variadas. Indicar que la temporalización del mismo, permite una secuencia equilibrada entre la introducción de contenidos y su posterior consolidación a través de la práctica, favoreciendo la interiorización de competencias, saberes y criterios de evaluación.</p>
+<p><br />Asimismo, el enfoque se centra en el área de Lengua, en consonancia con Conocimiento del Medio, trabajando de forma global como indica el currículo y con una metodología basada en estaciones de aprendizaje, la cual fomenta la autonomía, el trabajo cooperativo y la atención a la diversidad; permitiendo a los discentes reforzar la comprensión lectora, expresión escrita, gramática y comprensión oral desde diferentes enfoques. De este modo, se promueve un aprendizaje activo, competencial e inclusivo.</p>
+<p></p></div>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"idevice-1779722651151-ypeqsfstb","textInfoDurationInput":"","textInfoDurationTextInput":"4 Semanas","textInfoParticipantsInput":"22","textInfoParticipantsTextInput":"Gran grupo e individual","textTextarea":"<div class=\"exe-text-activity\"><dl><div class=\"inline\"><dt><span title=\"4 Semanas\">4 Semanas</span></dt><dd></dd></div><div class=\"inline\"><dt><span title=\"Gran grupo e individual\">Gran grupo e individual</span></dt><dd>22</dd></div></dl><p>El proyecto gira en torno al espacio, abordando elementos como el Sistema Solar, los planetas, la Luna y el Sol. Se plantea como un contexto motivado para que el alumnado aprenda a través de la experimentación y la manipulación mediante estaciones de aprendizaje.</p>\n<p><br />Va dirigido a un 2º curso de Educación Primaria, donde se tiene en cuenta su necesidad de aprendizaje activo, visual y manipulativo, así como un nivel inicial de autonomía guiada.</p>\n<p><br />La temporalización del mismo será aproximadamente de 4 semanas. En la semana 1-2 se introducirá y trabajará los contenidos en gran grupo y de forma individual (explicación, vídeos, lecturas, actividades guiadas) y en la semana 3-4 se pondrá en marcha el trabajo por estaciones de aprendizaje para afianzar e interiorizar los contenidos.</p>\n<p><br />El área principal sería Lengua Castellana y Literatura (lectura, comprensión, expresión escrita) acompañada de Conocimiento del Medio (contenido del espacio). El idioma en el que trabajamos es español.</p>\n<p><br />En cuanto a la descripción general del aprendizaje, el objetivo principal es que el alumnado consolide los contenidos del espacio mediante el aprendizaje activo, a través de estaciones de aprendizaje, favoreciendo la manipulación, la experimentación y el trabajo cooperativo.</p>\n<p><br />Por lo tanto, se pretende que el alumnado:</p>\n<p><br />Identifique los principales elementos del Sistema Solar.<br />Comprenda las características básicas de los Planetas, el Sol y la Luna.<br />Desarrolle habilidades de observación, clasificación y relación.<br />Mejore su competencia lingüística.<br />Trabaje de forma autónoma y en equipo.<br />Refuerce aprendizajes mediante la práctica y la experiencia directa.</p>\n<p>Por último, indicar que el proyecto se justifica a partir de la elección de una temática motivadora como es el espacio, que conecta con los intereses de nuestro alumnado de 2º de Primaria y facilita un aprendizaje significativo. Se adapta a su momento evolutivo, caracterizado por el desarrollo de la lectoescritura, mediante actividades dinámicas, manipulativas y variadas. Indicar que la temporalización del mismo, permite una secuencia equilibrada entre la introducción de contenidos y su posterior consolidación a través de la práctica, favoreciendo la interiorización de competencias, saberes y criterios de evaluación.</p>\n<p><br />Asimismo, el enfoque se centra en el área de Lengua, en consonancia con Conocimiento del Medio, trabajando de forma global como indica el currículo y con una metodología basada en estaciones de aprendizaje, la cual fomenta la autonomía, el trabajo cooperativo y la atención a la diversidad; permitiendo a los discentes reforzar la comprensión lectora, expresión escrita, gramática y comprensión oral desde diferentes enfoques. De este modo, se promueve un aprendizaje activo, competencial e inclusivo.</p>\n<p></p></div>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>0</odeComponentsOrder>
+          <odeComponentsProperties>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+  </odePagStructures>
+</odeNavStructure>
+<odeNavStructure>
+  <odePageId>page-1779722851292-wwcb47yyv</odePageId>
+  <odeParentPageId></odeParentPageId>
+  <pageName>¿Cómo comenzamos?</pageName>
+  <odeNavStructureOrder>2</odeNavStructureOrder>
+  <odeNavStructureProperties>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>¿Cómo comenzamos?</value>
+    </odeNavStructureProperty>
+  </odeNavStructureProperties>
+  <odePagStructures>
+    <odePagStructure>
+      <odePageId>page-1779722851292-wwcb47yyv</odePageId>
+      <odeBlockId>block-1779722862159-05ql5aowl</odeBlockId>
+      <blockName>NOS VAMOS AL AULA DEL FUTURO</blockName>
+      <iconName>video</iconName>
+      <odePagStructureOrder>1</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-1779722851292-wwcb47yyv</odePageId>
+          <odeBlockId>block-1779722862159-05ql5aowl</odeBlockId>
+          <odeIdeviceId>idevice-1779722862156-kh80cfu1d</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <div class="exe-text-activity"><dl><div class="inline"><dt><span title="Duración">Duración</span></dt><dd>02:00</dd></div><div class="inline"><dt><span title="Agrupamiento">Agrupamiento</span></dt><dd>22</dd></div></dl><p>Para el producto final del proyecto "Mente en marcha", propondría el uso de herramientas digitales sencillas, visuales y adaptadas a la edad del alumnado, priorizando la facilidad de uso y el componente motivador.</p>
+<p>Esta herramienta sería Genially. El alumnado de 2º de primaria podrá crear, de forma guiada, una presentación interactiva sencilla sobre el Sistema Solar en el Aula del Futuro (Explora), aula al que están acostumbrados a ir y usar tanto los ordenadores como los Chromebooks.</p>
+<p>El objetivo se centra en sintetizar lo aprendido y expresarlo de forma visual y escrita, reforzando la competencia lingüística y digital.</p>
+<p>Su justificación se basa en que es muy visual, permite añadir imágenes, audios y pequeños textos, y resulta muy motivadora llevándose a cabo un aprendizaje activo, inclusivo y coherente con la metodología por estaciones.</p></div>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"idevice-1779722862156-kh80cfu1d","textInfoDurationInput":"02:00","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"22","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<div class=\"exe-text-activity\"><dl><div class=\"inline\"><dt><span title=\"Duración\">Duración</span></dt><dd>02:00</dd></div><div class=\"inline\"><dt><span title=\"Agrupamiento\">Agrupamiento</span></dt><dd>22</dd></div></dl><p>Para el producto final del proyecto \"Mente en marcha\", propondría el uso de herramientas digitales sencillas, visuales y adaptadas a la edad del alumnado, priorizando la facilidad de uso y el componente motivador.</p>\n<p>Esta herramienta sería Genially. El alumnado de 2º de primaria podrá crear, de forma guiada, una presentación interactiva sencilla sobre el Sistema Solar en el Aula del Futuro (Explora), aula al que están acostumbrados a ir y usar tanto los ordenadores como los Chromebooks.</p>\n<p>El objetivo se centra en sintetizar lo aprendido y expresarlo de forma visual y escrita, reforzando la competencia lingüística y digital.</p>\n<p>Su justificación se basa en que es muy visual, permite añadir imágenes, audios y pequeños textos, y resulta muy motivadora llevándose a cabo un aprendizaje activo, inclusivo y coherente con la metodología por estaciones.</p></div>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>0</odeComponentsOrder>
+          <odeComponentsProperties>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+  </odePagStructures>
+</odeNavStructure>
+<odeNavStructure>
+  <odePageId>page-1779723030074-boxdbt5q4</odePageId>
+  <odeParentPageId></odeParentPageId>
+  <pageName>Nos organizamos</pageName>
+  <odeNavStructureOrder>3</odeNavStructureOrder>
+  <odeNavStructureProperties>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>Nos organizamos</value>
+    </odeNavStructureProperty>
+  </odeNavStructureProperties>
+  <odePagStructures>
+    <odePagStructure>
+      <odePageId>page-1779723030074-boxdbt5q4</odePageId>
+      <odeBlockId>block-1779723146652-gvw6sbcc9</odeBlockId>
+      <blockName>SYMBALOO</blockName>
+      <iconName></iconName>
+      <odePagStructureOrder>1</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-1779723030074-boxdbt5q4</odePageId>
+          <odeBlockId>block-1779723146652-gvw6sbcc9</odeBlockId>
+          <odeIdeviceId>idevice-1779723146650-x14opfmbw</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <p>Os proporciono este symbaloo para que podáis acceder a la información necesaria para llevar a cabo el proyecto.</p>
+<p><a href="exe-node:page-1779723030074-boxdbt5q4" title="Symbaloo">Symbaloo</a></p>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"idevice-1779723146650-x14opfmbw","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<p>Os proporciono este symbaloo para que podáis acceder a la información necesaria para llevar a cabo el proyecto.</p>\n<p><a href=\"exe-node:page-1779723030074-boxdbt5q4\" title=\"Symbaloo\">Symbaloo</a></p>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>0</odeComponentsOrder>
+          <odeComponentsProperties>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+  </odePagStructures>
+</odeNavStructure>
+<odeNavStructure>
+  <odePageId>page-1779723311721-oy1pb2t54</odePageId>
+  <odeParentPageId></odeParentPageId>
+  <pageName>Recopilación de recursos</pageName>
+  <odeNavStructureOrder>4</odeNavStructureOrder>
+  <odeNavStructureProperties>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>Recopilación de recursos</value>
+    </odeNavStructureProperty>
+  </odeNavStructureProperties>
+  <odePagStructures>
+    <odePagStructure>
+      <odePageId>page-1779723311721-oy1pb2t54</odePageId>
+      <odeBlockId>block-1779723314508-m4aih56r9</odeBlockId>
+      <blockName>RECURSOS</blockName>
+      <iconName></iconName>
+      <odePagStructureOrder>1</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-1779723311721-oy1pb2t54</odePageId>
+          <odeBlockId>block-1779723314508-m4aih56r9</odeBlockId>
+          <odeIdeviceId>idevice-1779723314505-4eb4rtny9</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <p>Os dejo por aquí un padlet con recursos interesantes para nuestro proyecto.</p>
+<p><a href="exe-node:page-1779723311721-oy1pb2t54" title="Recursos">Recursos interesantes</a></p>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"idevice-1779723314505-4eb4rtny9","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<p>Os dejo por aquí un padlet con recursos interesantes para nuestro proyecto.</p>\n<p><a href=\"exe-node:page-1779723311721-oy1pb2t54\" title=\"Recursos\">Recursos interesantes</a></p>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>0</odeComponentsOrder>
+          <odeComponentsProperties>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+  </odePagStructures>
+</odeNavStructure>
+<odeNavStructure>
+  <odePageId>page-1779723429709-kwsqdpq9q</odePageId>
+  <odeParentPageId></odeParentPageId>
+  <pageName>Situación de Aprendizaje</pageName>
+  <odeNavStructureOrder>5</odeNavStructureOrder>
+  <odeNavStructureProperties>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>Situación de Aprendizaje</value>
+    </odeNavStructureProperty>
+  </odeNavStructureProperties>
+  <odePagStructures>
+    <odePagStructure>
+      <odePageId>page-1779723429709-kwsqdpq9q</odePageId>
+      <odeBlockId>block-1779723433524-8xz3f4401</odeBlockId>
+      <blockName>Texto</blockName>
+      <iconName></iconName>
+      <odePagStructureOrder>1</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-1779723429709-kwsqdpq9q</odePageId>
+          <odeBlockId>block-1779723433524-8xz3f4401</odeBlockId>
+          <odeIdeviceId>idevice-1779723433522-tgzpcbk4u</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[]]></htmlView>
+          <jsonProperties></jsonProperties>
+          <odeComponentsOrder>0</odeComponentsOrder>
+          <odeComponentsProperties>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+    <odePagStructure>
+      <odePageId>page-1779723429709-kwsqdpq9q</odePageId>
+      <odeBlockId>block-1779723441498-c6427sa21</odeBlockId>
+      <blockName>AYUDAMOS AL ASTRONAUTA A ENTENDER EL UNIVERSO</blockName>
+      <iconName></iconName>
+      <odePagStructureOrder>1</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-1779723429709-kwsqdpq9q</odePageId>
+          <odeBlockId>block-1779723441498-c6427sa21</odeBlockId>
+          <odeIdeviceId>idevice-1779723441497-vh22dlknz</odeIdeviceId>
+          <odeIdeviceTypeName>image-gallery</odeIdeviceTypeName>
+          <htmlView><![CDATA[<!-- Idevice Example template start -->
+<div class="exe-image-gallery-template">
+  <!-- Idevice content start -->
+  
+            <div class="imageGallery-IDevice">
+                <div class="imageGallery-body"><div id="imageContainer_0" class="imageContainer"> <a idevice-id="idevice-1779723441497-vh22dlknz" title="Ayudamos al astronauta a entender el universo" href="asset://505007b5-45c1-1c8e-9614-3ce87b3a814a.png" class="imageLink">  <div class="imageElement">   <img src="asset://505007b5-45c1-1c8e-9614-3ce87b3a814a.png" height="128" width="128" title="Ayudamos al astronauta a entender el universo" alt="Ayudamos al astronauta a entender el universo" titlelink="Situación de Aprendizaje" author="Macarena Jiménez" authorlink="https://canva.link/jwcxys9embr4p5i" license="Todos los derechos reservados" licenselink=""/>  </div> </a></div>
+                </div>
+            </div>
+  <!-- Idevice content end -->
+</div>
+<!-- Idevice Example template end -->]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"idevice-1779723441497-vh22dlknz","img_0":{"img":"asset://505007b5-45c1-1c8e-9614-3ce87b3a814a.png","thumbnail":"asset://505007b5-45c1-1c8e-9614-3ce87b3a814a.png","title":"Ayudamos al astronauta a entender el universo","linktitle":"Situación de Aprendizaje","author":"Macarena Jiménez","linkauthor":"https://canva.link/jwcxys9embr4p5i","license":"Todos los derechos reservados"}}]]></jsonProperties>
+          <odeComponentsOrder>0</odeComponentsOrder>
+          <odeComponentsProperties>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+  </odePagStructures>
+</odeNavStructure>
+<odeNavStructure>
+  <odePageId>page-1779723805677-src6mc9ve</odePageId>
+  <odeParentPageId></odeParentPageId>
+  <pageName>Vamos a evaluar</pageName>
+  <odeNavStructureOrder>6</odeNavStructureOrder>
+  <odeNavStructureProperties>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>Vamos a evaluar</value>
+    </odeNavStructureProperty>
+  </odeNavStructureProperties>
+  <odePagStructures>
+    <odePagStructure>
+      <odePageId>page-1779723805677-src6mc9ve</odePageId>
+      <odeBlockId>block-1779723848970-3lgekydyn</odeBlockId>
+      <blockName>CRITERIOS DE EVALUACIÓN</blockName>
+      <iconName></iconName>
+      <odePagStructureOrder>1</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-1779723805677-src6mc9ve</odePageId>
+          <odeBlockId>block-1779723848970-3lgekydyn</odeBlockId>
+          <odeIdeviceId>idevice-1779723848969-yugvskcv4</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <p>Vamos a ver qué herramientas de evaluación se llevan a cabo y bajo qué criterios.</p>
+<p><a href="exe-node:page-1779723805677-src6mc9ve" title="Criterios de evaluación">Tabla de evaluación</a></p>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"idevice-1779723848969-yugvskcv4","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<p>Vamos a ver qué herramientas de evaluación se llevan a cabo y bajo qué criterios.</p>\n<p><a href=\"exe-node:page-1779723805677-src6mc9ve\" title=\"Criterios de evaluación\">Tabla de evaluación</a></p>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>0</odeComponentsOrder>
+          <odeComponentsProperties>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+  </odePagStructures>
+</odeNavStructure>
+<odeNavStructure>
+  <odePageId>page-1779724006397-smb5tdgwz</odePageId>
+  <odeParentPageId></odeParentPageId>
+  <pageName>Ponemos fin con una rúbrica</pageName>
+  <odeNavStructureOrder>7</odeNavStructureOrder>
+  <odeNavStructureProperties>
+    <odeNavStructureProperty>
+      <key>titlePage</key>
+      <value>Ponemos fin con una rúbrica</value>
+    </odeNavStructureProperty>
+  </odeNavStructureProperties>
+  <odePagStructures>
+    <odePagStructure>
+      <odePageId>page-1779724006397-smb5tdgwz</odePageId>
+      <odeBlockId>block-1779724220787-t5qfai7nb</odeBlockId>
+      <blockName>Texto</blockName>
+      <iconName></iconName>
+      <odePagStructureOrder>1</odePagStructureOrder>
+      <odePagStructureProperties>
+        <odePagStructureProperty>
+          <key>visibility</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>teacherOnly</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>allowToggle</key>
+          <value>true</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>minimized</key>
+          <value>false</value>
+        </odePagStructureProperty>
+        <odePagStructureProperty>
+          <key>cssClass</key>
+          <value></value>
+        </odePagStructureProperty>
+      </odePagStructureProperties>
+      <odeComponents>
+        <odeComponent>
+          <odePageId>page-1779724006397-smb5tdgwz</odePageId>
+          <odeBlockId>block-1779724220787-t5qfai7nb</odeBlockId>
+          <odeIdeviceId>idevice-1779724220786-p3opg5t47</odeIdeviceId>
+          <odeIdeviceTypeName>text</odeIdeviceTypeName>
+          <htmlView><![CDATA[<div class="exe-text-template">
+    <p>Aquí os dejo los instrumentos de evaluación para las actividades seleccionadas.</p>
+<p><a href="exe-node:page-1779724006397-smb5tdgwz" title="INSTRUMENTOS DE EVALUACIÓN.pdf" rel="author">INSTRUMENTOS DE EVALUACIÓN</a></p>
+</div>]]></htmlView>
+          <jsonProperties><![CDATA[{"ideviceId":"idevice-1779724220786-p3opg5t47","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<p>Aquí os dejo los instrumentos de evaluación para las actividades seleccionadas.</p>\n<p><a href=\"exe-node:page-1779724006397-smb5tdgwz\" title=\"INSTRUMENTOS DE EVALUACIÓN.pdf\" rel=\"author\">INSTRUMENTOS DE EVALUACIÓN</a></p>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
+          <odeComponentsOrder>0</odeComponentsOrder>
+          <odeComponentsProperties>
+          </odeComponentsProperties>
+        </odeComponent>
+      </odeComponents>
+    </odePagStructure>
+  </odePagStructures>
+</odeNavStructure>
+</odeNavStructures>
+</ode>
+<?xml version="1.0" encoding="UTF-8"?>
+<lom xmlns="http://www.imsglobal.org/xsd/imsmd_rootv1p2p1">
+  <general uniqueElementName="general">
+    <identifier>
+      <catalog uniqueElementName="catalog">none</catalog>
+      <entry uniqueElementName="entry">ODE-mple3p80a0w7v</entry>
+    </identifier>
+    <title>
+      <string language="es">MENTE EN MARCHA</string>
+    </title>
+    <language>es</language>
+    <description>
+      <string language="es">Proyecto realizado por Macarena Jiménez para su alumnado de 2º de primaria y trabajar contenidos relacionados con el área de Matemáticas, Lengua y Conocimiento del Medio.</string>
+    </description>
+    <aggregationLevel uniqueElementName="aggregationLevel">
+      <source uniqueElementName="source">LOM-ESv1.0</source>
+      <value uniqueElementName="value">2</value>
+    </aggregationLevel>
+  </general>
+  <lifeCycle>
+    <contribute>
+      <role uniqueElementName="role">
+        <source uniqueElementName="source">LOM-ESv1.0</source>
+        <value uniqueElementName="value">author</value>
+      </role>
+      <entity>BEGIN:VCARD VERSION:3.0 FN:MACARENA JIMÉNEZ BARRANCO EMAIL;TYPE=INTERNET: ORG: END:VCARD</entity>
+      <date>
+        <dateTime uniqueElementName="dateTime">2026-05-25T17:57:25.00+02:00</dateTime>
+        <description>
+          <string language="es">Fecha de creación de los metadatos</string>
+        </description>
+      </date>
+    </contribute>
+  </lifeCycle>
+  <metaMetadata uniqueElementName="metaMetadata">
+    <contribute>
+      <role uniqueElementName="role">
+        <source uniqueElementName="source">LOM-ESv1.0</source>
+        <value uniqueElementName="value">creator</value>
+      </role>
+      <entity>BEGIN:VCARD VERSION:3.0 FN:MACARENA JIMÉNEZ BARRANCO EMAIL;TYPE=INTERNET: ORG: END:VCARD</entity>
+      <date>
+        <dateTime uniqueElementName="dateTime">2026-05-25T17:57:25.00+02:00</dateTime>
+        <description>
+          <string language="es">Fecha de creación de los metadatos</string>
+        </description>
+      </date>
+    </contribute>
+    <metadataSchema>LOM-ESv1.0</metadataSchema>
+    <language>es</language>
+  </metaMetadata>
+  <technical uniqueElementName="technical">
+    <otherPlatformRequirements>
+      <string language="es">editor: eXe Learning</string>
+    </otherPlatformRequirements>
+  </technical>
+  <educational>
+    <language>es</language>
+  </educational>
+  <rights uniqueElementName="rights">
+    <copyrightAndOtherRestrictions uniqueElementName="copyrightAndOtherRestrictions">
+      <source uniqueElementName="source">LOM-ESv1.0</source>
+      <value uniqueElementName="value">creative commons: attribution - share alike 4.0</value>
+    </copyrightAndOtherRestrictions>
+    <access uniqueElementName="access">
+      <accessType uniqueElementName="accessType">
+        <source uniqueElementName="source">LOM-ESv1.0</source>
+        <value uniqueElementName="value">universal</value>
+      </accessType>
+      <description>
+        <string language="en">Default</string>
+      </description>
+    </access>
+  </rights>
+</lom>
+
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="eXe-MANIFEST-mple3p80a0w7v"
+  xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+  xmlns:imsmd="http://www.imsglobal.org/xsd/imsmd_v1p2">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+    <adlcp:location>imslrm.xml</adlcp:location>
+  </metadata>
+  <organizations default="eXe-mple3p80a0w7v">
+    <organization identifier="eXe-mple3p80a0w7v" structure="hierarchical">
+      <title>MENTE EN MARCHA</title>
+      <item identifier="ITEM-27883eca-c3a9-45b2-a5cd-2a87bde41649" identifierref="RES-27883eca-c3a9-45b2-a5cd-2a87bde41649" isvisible="true">
+        <title>Introducción</title>
+      </item>
+      <item identifier="ITEM-page-1779722627976-668p1kh5q" identifierref="RES-page-1779722627976-668p1kh5q" isvisible="true">
+        <title>Información sobre el proyecto</title>
+      </item>
+      <item identifier="ITEM-page-1779722851292-wwcb47yyv" identifierref="RES-page-1779722851292-wwcb47yyv" isvisible="true">
+        <title>¿Cómo comenzamos?</title>
+      </item>
+      <item identifier="ITEM-page-1779723030074-boxdbt5q4" identifierref="RES-page-1779723030074-boxdbt5q4" isvisible="true">
+        <title>Nos organizamos</title>
+      </item>
+      <item identifier="ITEM-page-1779723311721-oy1pb2t54" identifierref="RES-page-1779723311721-oy1pb2t54" isvisible="true">
+        <title>Recopilación de recursos</title>
+      </item>
+      <item identifier="ITEM-page-1779723429709-kwsqdpq9q" identifierref="RES-page-1779723429709-kwsqdpq9q" isvisible="true">
+        <title>Situación de Aprendizaje</title>
+      </item>
+      <item identifier="ITEM-page-1779723805677-src6mc9ve" identifierref="RES-page-1779723805677-src6mc9ve" isvisible="true">
+        <title>Vamos a evaluar</title>
+      </item>
+      <item identifier="ITEM-page-1779724006397-smb5tdgwz" identifierref="RES-page-1779724006397-smb5tdgwz" isvisible="true">
+        <title>Ponemos fin con una rúbrica</title>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="RES-27883eca-c3a9-45b2-a5cd-2a87bde41649" type="webcontent" adlcp:scormtype="sco" href="index.html">
+      <file href="index.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-1779722627976-668p1kh5q" type="webcontent" adlcp:scormtype="sco" href="html/informacion-sobre-el-proyecto.html">
+      <file href="html/informacion-sobre-el-proyecto.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-1779722851292-wwcb47yyv" type="webcontent" adlcp:scormtype="sco" href="html/como-comenzamos.html">
+      <file href="html/como-comenzamos.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-1779723030074-boxdbt5q4" type="webcontent" adlcp:scormtype="sco" href="html/nos-organizamos.html">
+      <file href="html/nos-organizamos.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-1779723311721-oy1pb2t54" type="webcontent" adlcp:scormtype="sco" href="html/recopilacion-de-recursos.html">
+      <file href="html/recopilacion-de-recursos.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-1779723429709-kwsqdpq9q" type="webcontent" adlcp:scormtype="sco" href="html/situacion-de-aprendizaje.html">
+      <file href="html/situacion-de-aprendizaje.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-1779723805677-src6mc9ve" type="webcontent" adlcp:scormtype="sco" href="html/vamos-a-evaluar.html">
+      <file href="html/vamos-a-evaluar.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-1779724006397-smb5tdgwz" type="webcontent" adlcp:scormtype="sco" href="html/ponemos-fin-con-una-rubrica.html">
+      <file href="html/ponemos-fin-con-una-rubrica.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="COMMON_FILES" type="webcontent" adlcp:scormtype="asset">
+      <file href="content.dtd"/>
+      <file href="content.xml"/>
+      <file href="content/css/base.css"/>
+      <file href="content/img/exe_powered_logo.png"/>
+      <file href="content/resources/505007b5-45c1-1c8e-9614-3ce87b3a814a.png"/>
+      <file href="content/resources/90aedd40-cae5-8181-a154-99f5fe47dc2e.pdf"/>
+      <file href="content/resources/INSTRUMENTOS DE EVALUACIÓN.pdf"/>
+      <file href="content/resources/Situación del Aprendizaje Universo.png"/>
+      <file href="idevices/image-gallery/exequextsq.svg"/>
+      <file href="idevices/image-gallery/image-gallery.css"/>
+      <file href="idevices/image-gallery/image-gallery.html"/>
+      <file href="idevices/image-gallery/image-gallery.js"/>
+      <file href="idevices/image-gallery/simple-lightbox.min.css"/>
+      <file href="idevices/image-gallery/simple-lightbox.min.js"/>
+      <file href="idevices/text/exequextsq.svg"/>
+      <file href="idevices/text/text.css"/>
+      <file href="idevices/text/text.html"/>
+      <file href="idevices/text/text.js"/>
+      <file href="imslrm.xml"/>
+      <file href="libs/SCOFunctions.js"/>
+      <file href="libs/SCORM_API_wrapper.js"/>
+      <file href="libs/bootstrap/bootstrap.bundle.min.js"/>
+      <file href="libs/bootstrap/bootstrap.bundle.min.js.map"/>
+      <file href="libs/bootstrap/bootstrap.min.css"/>
+      <file href="libs/bootstrap/bootstrap.min.css.map"/>
+      <file href="libs/common.js"/>
+      <file href="libs/common_i18n.js"/>
+      <file href="libs/exe_export.js"/>
+      <file href="libs/exe_lightbox/exe_lightbox.css"/>
+      <file href="libs/exe_lightbox/exe_lightbox.js"/>
+      <file href="libs/exe_lightbox/exe_lightbox_default_thumb.png"/>
+      <file href="libs/exe_lightbox/exe_lightbox_loader.gif"/>
+      <file href="libs/exe_lightbox/exe_lightbox_sprite.png"/>
+      <file href="libs/exe_lightbox/exe_lightbox_sprite_next.png"/>
+      <file href="libs/exe_lightbox/exe_lightbox_sprite_prev.png"/>
+      <file href="libs/exe_lightbox/exe_lightbox_sprite_x.png"/>
+      <file href="libs/exe_lightbox/exe_lightbox_sprite_y.png"/>
+      <file href="libs/favicon.ico"/>
+      <file href="libs/jquery/jquery.min.js"/>
+      <file href="theme/config.xml"/>
+      <file href="theme/icons/activity.png"/>
+      <file href="theme/icons/agreement.png"/>
+      <file href="theme/icons/alert.png"/>
+      <file href="theme/icons/arts.png"/>
+      <file href="theme/icons/ask.png"/>
+      <file href="theme/icons/book.png"/>
+      <file href="theme/icons/calculate.png"/>
+      <file href="theme/icons/case.png"/>
+      <file href="theme/icons/chrono.png"/>
+      <file href="theme/icons/collaborative.png"/>
+      <file href="theme/icons/competencies.png"/>
+      <file href="theme/icons/diary.png"/>
+      <file href="theme/icons/diary_alt.png"/>
+      <file href="theme/icons/discuss.png"/>
+      <file href="theme/icons/download.png"/>
+      <file href="theme/icons/draw.png"/>
+      <file href="theme/icons/english.png"/>
+      <file href="theme/icons/experiment.png"/>
+      <file href="theme/icons/explore.png"/>
+      <file href="theme/icons/file.png"/>
+      <file href="theme/icons/gallery.png"/>
+      <file href="theme/icons/geography.png"/>
+      <file href="theme/icons/guide.png"/>
+      <file href="theme/icons/history.png"/>
+      <file href="theme/icons/info.png"/>
+      <file href="theme/icons/interactive.png"/>
+      <file href="theme/icons/letters.png"/>
+      <file href="theme/icons/listen.png"/>
+      <file href="theme/icons/math.png"/>
+      <file href="theme/icons/music.png"/>
+      <file href="theme/icons/nature.png"/>
+      <file href="theme/icons/objectives.png"/>
+      <file href="theme/icons/observe.png"/>
+      <file href="theme/icons/passport.png"/>
+      <file href="theme/icons/perform.png"/>
+      <file href="theme/icons/piece.png"/>
+      <file href="theme/icons/pieces.png"/>
+      <file href="theme/icons/play.png"/>
+      <file href="theme/icons/present.png"/>
+      <file href="theme/icons/reflection.png"/>
+      <file href="theme/icons/roadmap.png"/>
+      <file href="theme/icons/share.png"/>
+      <file href="theme/icons/sport.png"/>
+      <file href="theme/icons/start.png"/>
+      <file href="theme/icons/stop.png"/>
+      <file href="theme/icons/suitcase.png"/>
+      <file href="theme/icons/technology.png"/>
+      <file href="theme/icons/think.png"/>
+      <file href="theme/icons/think_alt.png"/>
+      <file href="theme/icons/video.png"/>
+      <file href="theme/img/icons.png"/>
+      <file href="theme/img/licenses.gif"/>
+      <file href="theme/screenshot.png"/>
+      <file href="theme/style.css"/>
+      <file href="theme/style.js"/>
+    </resource>
+  </resources>
+</manifest>
+
+<!DOCTYPE html>
+<html lang="es" id="exe-index">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning v4.0.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="license" type="text/html" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<title>MENTE EN MARCHA</title>
+<link rel="icon" type="image/x-icon" href="libs/favicon.ico">
+<meta name="description" content="Proyecto realizado por Macarena Jiménez para su alumnado de 2º de primaria y trabajar contenidos relacionados con el área de Matemáticas, Lengua y Conocimiento del Medio.">
+<script>document.querySelector("html").classList.add("js");</script><script src="libs/jquery/jquery.min.js"> </script><script src="libs/common_i18n.js"> </script><script src="libs/common.js"> </script><script src="libs/exe_export.js"> </script><script src="libs/bootstrap/bootstrap.bundle.min.js"> </script><link rel="stylesheet" href="libs/bootstrap/bootstrap.min.css">
+<script src="idevices/text/text.js"></script><link rel="stylesheet" href="idevices/text/text.css">
+<link rel="stylesheet" href="content/css/base.css"><script src="theme/style.js"> </script><link rel="stylesheet" href="theme/style.css">
+<script src="libs/SCORM_API_wrapper.js"></script>
+<script src="libs/SCOFunctions.js"></script>
+</head>
+<body class="exe-export exe-scorm exe-scorm12" onload="loadPage()" onunload="unloadPage()" onbeforeunload="unloadPage()">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"><main id="27883eca-c3a9-45b2-a5cd-2a87bde41649" class="page"> 
+<header class="main-header">
+<div class="package-header"><p class="package-title">MENTE EN MARCHA</p>
+<p class="package-subtitle">Pequeños genios</p></div>
+<div class="page-header"><h1 class="page-title">Introducción</h1></div>
+</header><div id="page-content-27883eca-c3a9-45b2-a5cd-2a87bde41649" class="page-content">
+<article id="block-1779721223103-wn2wgcpm3" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="theme/icons/play.png" alt="">
+</div>
+<h1 class="box-title">RESTAURANTE MATEMÁTICO</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="idevice-1779721223097-vr583hsct" class="idevice_node text" data-idevice-path="idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-1779721223097-vr583hsct&quot;}">
+<div class="exe-text-template">
+    <div class="exe-text-activity"><dl><div class="inline"><dt><span title="Duración">Duración</span></dt><dd>01:00</dd></div><div class="inline"><dt><span title="Agrupamiento">Agrupamiento</span></dt><dd>22</dd></div></dl><p>En nuestro proyecto “Restaurante matemático en 2º de Primaria” se trabaja como materia principal, el área de Matemáticas seguida de Lengua Castellana y Literatura.</p>
+<p>Se realizan diferentes tareas para la creación del restaurante, como:</p>
+<p>-       El nombre.</p>
+<p>-       El logo.</p>
+<p>-       El menú.</p>
+<p>-       Los precios (que se han calculado en función de los costes de elaboración).</p>
+<p>Con todo ello, se consigue el producto final para poder jugar en el restaurante, y así, poder trabajar todos los contenidos previstos.</p>
+<p>Gracias a este tipo de actividades, donde se trabajan diferentes competencias, se consigue aprender de forma práctica para convertirse en personas resolutivas y competentes para la vida real. La implicación y motivación que se consigue crear en los alumnos/as mientras aprenden jugando, es impresionante.</p>
+<p>¡Aprender de forma divertida es posible!</p>
+<p><a href="index.html" title="Restaurante Matemático" rel="author">Aprender por proyectos</a></p></div>
+</div>
+</div>
+</div>
+</article>
+</div></main>
+<footer id="siteFooter"><div id="siteFooterContent"> <div id="packageLicense" class="cc cc-by-sa"> <p> <span class="license-label">Licencia: </span><a href="https://creativecommons.org/licenses/by-sa/4.0/" class="license">Creative Commons: Reconocimiento - compartir igual 4.0</a></p>
+</div>
+</div></footer>
+</div>
+<p id="made-with-eXe"> <a href="https://exelearning.net/" target="_blank" rel="noopener"> <span>Creado con eXeLearning <span>(nueva ventana)</span></span></a></p>
+</body>
+</html>
